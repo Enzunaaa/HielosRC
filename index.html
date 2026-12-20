@@ -460,6 +460,82 @@
     border-radius: 2px;
     background: rgba(70,185,230,.18);
   }
+
+  /* Pedido: fotografía de estilo de vida con formulario legible por encima */
+  #pedido {
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    padding-top:clamp(42px,6vw,76px);
+    padding-bottom:clamp(48px,7vw,88px);
+    background:
+      linear-gradient(90deg,rgba(3,23,48,.84) 0%,rgba(5,37,67,.70) 48%,rgba(4,34,61,.50) 100%),
+      linear-gradient(0deg,rgba(4,23,43,.28),rgba(4,23,43,.28)),
+      url("https://images.unsplash.com/photo-1758275557233-773c6c03614e?auto=format&fit=crop&w=2400&q=85") center 44%/cover no-repeat;
+  }
+  #pedido:before {
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:radial-gradient(ellipse at 78% 16%,rgba(128,221,255,.25),transparent 42%),linear-gradient(180deg,rgba(4,25,48,.08),rgba(4,25,48,.34));
+  }
+  #pedido .section-head h2 {color:#fff;text-shadow:0 3px 20px rgba(0,15,35,.38)}
+  #pedido .section-head h2:after {background:linear-gradient(90deg,#fff,#8ce3ff)}
+  #pedido .section-head .sub {color:#e2f6ff}
+  #pedido .panel {
+    background:rgba(250,253,255,.94);
+    border:1px solid rgba(255,255,255,.72);
+    box-shadow:0 24px 70px rgba(0,18,39,.30),0 1px 0 rgba(255,255,255,.7) inset;
+    backdrop-filter:blur(15px) saturate(1.12);
+  }
+  #pedido form.panel {padding:clamp(20px,3vw,32px)}
+  #pedido aside.panel {padding:clamp(20px,3vw,30px);align-self:start}
+  #pedido .field input,#pedido .field select,#pedido .field textarea {background:rgba(255,255,255,.94)}
+  #pedido .notice {background:#eaf8ff;border-color:#c6eafa}
+  #pedido .btn {box-shadow:0 10px 24px rgba(0,111,185,.24)}
+  /* Mayorista: lenguaje visual B2B, sobrio y orientado a comercios */
+  #venta-mayorista {
+    position:relative;isolation:isolate;overflow:hidden;
+    padding-top:clamp(48px,6vw,78px);padding-bottom:clamp(52px,7vw,90px);
+    background:linear-gradient(145deg,#f2f8fc 0%,#e4f2fa 48%,#f8fcff 100%);
+  }
+  #venta-mayorista:before,#venta-mayorista:after {
+    content:"";position:absolute;z-index:-1;pointer-events:none;border-radius:50%;
+    border:1px solid rgba(18,132,190,.10);
+  }
+  #venta-mayorista:before {width:520px;height:520px;right:-210px;top:-260px;box-shadow:0 0 0 35px rgba(52,169,216,.035),0 0 0 75px rgba(52,169,216,.025)}
+  #venta-mayorista:after {width:340px;height:340px;left:-180px;bottom:-220px;box-shadow:0 0 0 30px rgba(52,169,216,.035)}
+  #venta-mayorista .wholesale-panel {
+    padding:clamp(24px,4vw,46px);
+    border:1px solid #c9e0ee;border-radius:28px;
+    background:linear-gradient(125deg,#fff 0%,#f5fbff 58%,#e8f6fd 100%);
+    box-shadow:0 25px 65px rgba(5,47,78,.10),inset 0 1px #fff;
+  }
+  #venta-mayorista .wholesale-panel:after {color:rgba(27,143,194,.075);font-size:clamp(110px,16vw,190px);right:26px;top:8px}
+  #venta-mayorista .wholesale-panel .eyebrow {
+    display:inline-flex;align-items:center;gap:8px;padding:7px 12px;
+    border-radius:999px;background:#e7f5fc;color:#08608f;
+    border:1px solid #c8e7f5;font-size:11px;letter-spacing:1.2px;font-weight:850;
+  }
+  #venta-mayorista .wholesale-panel h2 {color:#082f50;letter-spacing:-1.1px}
+  #venta-mayorista .wholesale-panel .sub {max-width:720px;color:#49677d;line-height:1.7}
+  #venta-mayorista .wholesale-highlight {
+    border:1px solid rgba(255,255,255,.35);
+    background:linear-gradient(115deg,#07365c 0%,#075b91 55%,#078fc8 100%);
+    box-shadow:0 16px 32px rgba(4,66,107,.20);
+  }
+  #venta-mayorista .wholesale-table-wrap {border:1px solid #d8e8f1;box-shadow:0 12px 30px rgba(5,47,78,.07)}
+  #venta-mayorista .wholesale-table th {background:#082f50;letter-spacing:.3px}
+  #venta-mayorista .wholesale-table td {border-bottom:1px solid #e7f0f5}
+  #venta-mayorista .wholesale-table tr:hover td {background:#f1faff}
+  #venta-mayorista .wholesale-bottom {border-top:1px solid #d9eaf3;padding-top:20px}
+  @media(max-width:760px) {
+    #pedido {background-position:56% center;padding-top:38px;padding-bottom:46px}
+    #pedido .panel {backdrop-filter:blur(12px)}
+    #venta-mayorista .wholesale-panel {border-radius:22px}
+  }
+  @media(prefers-reduced-motion:reduce) {
+    #venta-mayorista .wholesale-table tr:hover td {transition:none}
+  }
+
 </style>
 
 <script id="ice-click-effect">
