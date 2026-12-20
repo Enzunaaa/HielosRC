@@ -461,21 +461,55 @@
     background: rgba(70,185,230,.18);
   }
 
-  /* Pedido: fotografía de estilo de vida con formulario legible por encima */
+  /* Pedido: ambiente glaciar animado, sin fotografía */
   #pedido {
-    position:relative;
-    isolation:isolate;
-    overflow:hidden;
+    position:relative;isolation:isolate;overflow:hidden;
     padding-top:clamp(42px,6vw,76px);
     padding-bottom:clamp(48px,7vw,88px);
     background:
-      linear-gradient(90deg,rgba(3,23,48,.84) 0%,rgba(5,37,67,.70) 48%,rgba(4,34,61,.50) 100%),
-      linear-gradient(0deg,rgba(4,23,43,.28),rgba(4,23,43,.28)),
-      url("https://images.unsplash.com/photo-1758275557233-773c6c03614e?auto=format&fit=crop&w=2400&q=85") center 44%/cover no-repeat;
+      radial-gradient(ellipse at 12% 18%,rgba(122,221,255,.34),transparent 32%),
+      radial-gradient(ellipse at 86% 78%,rgba(64,177,231,.28),transparent 36%),
+      linear-gradient(135deg,#061c39 0%,#0b4774 46%,#0a3158 100%);
   }
-  #pedido:before {
-    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-    background:radial-gradient(ellipse at 78% 16%,rgba(128,221,255,.25),transparent 42%),linear-gradient(180deg,rgba(4,25,48,.08),rgba(4,25,48,.34));
+  #pedido:before,#pedido:after {
+    content:"";position:absolute;inset:-28%;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(circle at 18% 22%,rgba(221,249,255,.9) 0 1px,transparent 2px),
+      radial-gradient(circle at 72% 68%,rgba(169,233,255,.8) 0 1.5px,transparent 3px),
+      radial-gradient(circle at 48% 40%,rgba(255,255,255,.65) 0 1px,transparent 2px);
+    background-size:95px 95px,137px 137px,71px 71px;
+    opacity:.32;animation:rchOrderSnow 38s linear infinite;
+  }
+  #pedido:after {
+    inset:-45%;opacity:.18;filter:blur(1px);
+    background-size:170px 170px,220px 220px,125px 125px;
+    animation-duration:58s;animation-direction:reverse;
+  }
+  @keyframes rchOrderSnow {
+    from{transform:translate3d(-2%, -1%,0) rotate(0deg)}
+    to{transform:translate3d(2%, 3%,0) rotate(5deg)}
+  }
+  #pedido .wrap {position:relative;z-index:1}
+  #pedido .section-head h2 {color:#fff;text-shadow:0 3px 20px rgba(0,15,35,.38)}
+  #pedido .section-head h2:after {background:linear-gradient(90deg,#fff,#8ce3ff)}
+  #pedido .section-head .sub {color:#e2f6ff}
+  #pedido .panel {
+    background:rgba(250,253,255,.95);
+    border:1px solid rgba(255,255,255,.72);
+    box-shadow:0 24px 70px rgba(0,18,39,.30),0 1px 0 rgba(255,255,255,.7) inset;
+    backdrop-filter:blur(15px) saturate(1.12);
+  }
+  #pedido form.panel {padding:clamp(20px,3vw,32px)}
+  #pedido aside.panel {padding:clamp(20px,3vw,30px);align-self:start}
+  #pedido .field input,#pedido .field select,#pedido .field textarea {background:rgba(255,255,255,.96)}
+  #pedido .notice {background:#eaf8ff;border-color:#c6eafa}
+  #pedido .btn {box-shadow:0 10px 24px rgba(0,111,185,.24)}
+  @media(max-width:760px) {
+    #pedido {padding-top:38px;padding-bottom:46px}
+    #pedido .panel {backdrop-filter:blur(12px)}
+  }
+  @media(prefers-reduced-motion:reduce) {
+    #pedido:before,#pedido:after {animation:none!important}
   }
   #pedido .section-head h2 {color:#fff;text-shadow:0 3px 20px rgba(0,15,35,.38)}
   #pedido .section-head h2:after {background:linear-gradient(90deg,#fff,#8ce3ff)}
