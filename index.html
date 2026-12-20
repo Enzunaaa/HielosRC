@@ -277,6 +277,76 @@
     #productos:after {right:-48px;top:42px;font-size:170px}
   }
 </style>
+<style id="rch-motion-atmosphere-and-wholesale-layout">
+  /* Capas de partículas animadas: ligeras, decorativas y sin interferir con los controles. */
+  #inicio,#productos,#pedido,#venta-mayorista {position:relative;isolation:isolate}
+  .rch-particle-canvas {
+    position:absolute;inset:0;width:100%;height:100%;z-index:0;
+    pointer-events:none;opacity:.78;
+  }
+  #inicio>.wrap,#productos>.wrap,#pedido>.wrap,#venta-mayorista>.wrap {
+    position:relative;z-index:1;
+  }
+  #inicio .hero-grid {position:relative;z-index:1}
+  #productos .wrap,#pedido .wrap,#venta-mayorista .wrap {z-index:1}
+  #productos:before,#productos:after,#pedido:before,#pedido:after {pointer-events:none}
+  #venta-mayorista {
+    background:
+      radial-gradient(ellipse at 12% 10%,rgba(147,222,249,.30),transparent 34rem),
+      radial-gradient(ellipse at 88% 90%,rgba(102,193,232,.20),transparent 31rem),
+      linear-gradient(145deg,#edf8fd 0%,#f9fcff 48%,#e8f5fb 100%);
+  }
+  #venta-mayorista .wholesale-panel {
+    display:flex;flex-direction:column;gap:0;
+    padding:clamp(26px,4vw,48px);
+    border-radius:30px;
+  }
+  #venta-mayorista .wholesale-panel>.eyebrow {align-self:flex-start;margin:0 0 14px}
+  #venta-mayorista .wholesale-panel>h2 {margin:0 0 10px;line-height:1.12}
+  #venta-mayorista .wholesale-panel>.sub {margin:0 0 26px;max-width:760px}
+  #venta-mayorista .wholesale-highlight {
+    margin:0 0 22px;padding:22px 25px;border-radius:20px;
+    gap:7px;min-height:112px;justify-content:center;
+  }
+  #venta-mayorista .wholesale-highlight span {font-size:11px;letter-spacing:1.3px}
+  #venta-mayorista .wholesale-highlight strong {font-size:clamp(20px,2.4vw,27px);line-height:1.2}
+  #venta-mayorista .wholesale-highlight small {font-size:13px;opacity:.9}
+  #venta-mayorista .wholesale-table-wrap {margin:0 0 22px;border-radius:18px}
+  #venta-mayorista .wholesale-table th {padding:16px 18px;font-size:12px;text-transform:uppercase;letter-spacing:.65px}
+  #venta-mayorista .wholesale-table td {padding:17px 18px;vertical-align:middle}
+  #venta-mayorista .wholesale-table tbody tr {transition:background .25s ease}
+  #venta-mayorista .wholesale-table tbody tr:hover {background:#f1faff}
+  #venta-mayorista .wholesale-table .wholesale-price {font-size:20px;color:#087caf;font-weight:850}
+  #venta-mayorista .wholesale-best td {background:#e8f8ff}
+  #venta-mayorista .wholesale-bottom {
+    display:flex;align-items:center;justify-content:space-between;gap:24px;
+    margin:0;padding:23px 25px;border:1px solid #dcecf4;border-radius:19px;
+    background:linear-gradient(110deg,#fff,#f5fbff);
+    box-shadow:0 8px 24px rgba(5,47,78,.045);
+  }
+  #venta-mayorista .wholesale-bottom>div {min-width:0}
+  #venta-mayorista .wholesale-bottom strong {display:block;color:#0a3556;font-size:18px;margin-bottom:6px}
+  #venta-mayorista .wholesale-bottom p {margin:0;color:#597287;line-height:1.55}
+  #venta-mayorista .wholesale-cta {
+    flex:none;min-width:220px;text-align:center;text-decoration:none;
+    padding:15px 22px;border-radius:14px;
+    box-shadow:0 10px 24px rgba(0,111,185,.2);
+  }
+  #venta-mayorista .wholesale-note {margin:16px 0 0;color:#6b8293;font-size:12px}
+  @media(max-width:760px) {
+    .rch-particle-canvas {opacity:.56}
+    #venta-mayorista .wholesale-panel {padding:22px 17px;border-radius:23px}
+    #venta-mayorista .wholesale-panel>.sub {margin-bottom:20px}
+    #venta-mayorista .wholesale-highlight {padding:18px;margin-bottom:17px}
+    #venta-mayorista .wholesale-table-wrap {margin-bottom:17px}
+    #venta-mayorista .wholesale-table {min-width:520px}
+    #venta-mayorista .wholesale-bottom {align-items:stretch;flex-direction:column;gap:16px;padding:19px}
+    #venta-mayorista .wholesale-cta {width:100%;min-width:0}
+  }
+  @media(prefers-reduced-motion:reduce) {
+    #venta-mayorista .wholesale-table tbody tr {transition:none}
+  }
+</style>
 </head>
 <body>
   <div id="rch-page-progress" aria-hidden="true"></div>
@@ -808,6 +878,81 @@
   window.addEventListener('scroll',requestProgress,{passive:true});
   window.addEventListener('resize',requestProgress,{passive:true});
   updateProgress();
+})();
+</script>
+<script id="rch-animated-background-particles">
+(() => {
+  const sectionIds=['inicio','productos','pedido','venta-mayorista'];
+  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const scenes=[];
+  const rand=(a,b)=>a+Math.random()*(b-a);
+
+  sectionIds.forEach((id,index)=>{
+    const section=document.getElementById(id);
+    if(!section)return;
+    const canvas=document.createElement('canvas');
+    canvas.className='rch-particle-canvas';
+    canvas.setAttribute('aria-hidden','true');
+    section.prepend(canvas);
+    const ctx=canvas.getContext('2d',{alpha:true});
+    if(!ctx)return;
+    const scene={section,canvas,ctx,index,w:0,h:0,dpr:1,particles:[],visible:true};
+    function resize(){
+      const rect=section.getBoundingClientRect();
+      scene.w=Math.max(1,rect.width);scene.h=Math.max(1,section.offsetHeight);
+      scene.dpr=Math.min(window.devicePixelRatio||1,1.5);
+      canvas.width=Math.round(scene.w*scene.dpr);
+      canvas.height=Math.round(scene.h*scene.dpr);
+      ctx.setTransform(scene.dpr,0,0,scene.dpr,0,0);
+      const count=Math.max(18,Math.min(58,Math.round(scene.w*scene.h/19000)));
+      scene.particles=Array.from({length:count},()=>({
+        x:rand(0,scene.w),y:rand(0,scene.h),r:rand(1,2.7),
+        vx:rand(-.13,.13),vy:rand(-.18,-.055),
+        phase:rand(0,Math.PI*2),twinkle:rand(.7,1.5)
+      }));
+    }
+    resize();
+    if('IntersectionObserver'in window){
+      const observer=new IntersectionObserver(entries=>{scene.visible=entries[0].isIntersecting;},{rootMargin:'120px'});
+      observer.observe(section);
+    }
+    scene.resize=resize;
+    scenes.push(scene);
+  });
+
+  let frame=0,last=0;
+  function draw(now){
+    frame=requestAnimationFrame(draw);
+    if(reduced)return;
+    if(now-last<32)return;
+    last=now;
+    scenes.forEach(scene=>{
+      if(!scene.visible)return;
+      const {ctx,w,h,particles,index}=scene;
+      ctx.clearRect(0,0,w,h);
+      const light=index===2?'rgba(207,244,255,':index===3?'rgba(80,171,214,':'rgba(255,255,255,';
+      particles.forEach((p,i)=>{
+        p.x+=p.vx;p.y+=p.vy;
+        if(p.y<-8){p.y=h+8;p.x=rand(0,w);}
+        if(p.x<-8)p.x=w+8;if(p.x>w+8)p.x=-8;
+        const pulse=.48+.32*Math.sin(now*.001*p.twinkle+p.phase);
+        ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+        ctx.fillStyle=light+pulse+')';ctx.shadowBlur=7;ctx.shadowColor=light+'.45)';
+        ctx.fill();ctx.shadowBlur=0;
+        // Algunos puntos dejan una estela cristalina muy tenue.
+        if(i%7===0){
+          ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.vx*18,p.y-p.vy*18);
+          ctx.strokeStyle=light+'.20)';ctx.lineWidth=.7;ctx.stroke();
+        }
+      });
+    });
+  }
+  if(!reduced)frame=requestAnimationFrame(draw);
+  window.addEventListener('resize',()=>scenes.forEach(scene=>scene.resize()),{passive:true});
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){cancelAnimationFrame(frame);frame=0;}
+    else if(!reduced&&!frame)frame=requestAnimationFrame(draw);
+  });
 })();
 </script>
 </body>
