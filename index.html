@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#071b36">
   <meta name="description" content="Río Cuarto Hielo. Hielo en cubos en bolsas para Río Cuarto y zona.">
   <title>Río Cuarto Hielo | Pedidos online</title>
-  <link rel="icon" type="image/png" href="./logo-rio-cuarto-hielo.png">
-  <link rel="shortcut icon" href="./logo-rio-cuarto-hielo.png">
+  <link rel="icon" type="image/svg+xml" href="./favicon-rch.svg">
+  <link rel="alternate icon" type="image/png" href="./favicon-rch-32.png">
   <link rel="apple-touch-icon" href="./logo-rio-cuarto-hielo.png">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <style>
@@ -237,6 +237,44 @@
   @media(prefers-reduced-motion:reduce) {
     .hero:before,.hero-art.logo-hero-card:before,.whatsapp-float {animation:none!important}
     .product,.product-ice,.hero-art.logo-hero-card,.btn:after {transition:none!important}
+  }
+</style>
+<style id="rch-products-ice-atmosphere">
+  #productos {
+    position:relative;isolation:isolate;overflow:hidden;
+    padding-top:clamp(54px,6vw,82px);
+    padding-bottom:clamp(56px,6vw,84px);
+    background:
+      radial-gradient(ellipse at 8% 8%,rgba(129,218,250,.28),transparent 31rem),
+      radial-gradient(ellipse at 92% 78%,rgba(117,205,242,.20),transparent 28rem),
+      linear-gradient(145deg,#eaf8ff 0%,#f8fcff 48%,#e9f6fd 100%);
+    border-top:1px solid #d8effa;
+    border-bottom:1px solid #d7edf8;
+  }
+  #productos:before {
+    content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.5;
+    background-image:
+      radial-gradient(circle at 12% 24%,rgba(255,255,255,.95) 0 2px,transparent 3px),
+      radial-gradient(circle at 82% 30%,rgba(90,194,231,.18) 0 3px,transparent 4px),
+      radial-gradient(circle at 64% 82%,rgba(255,255,255,.9) 0 2px,transparent 3px),
+      linear-gradient(120deg,transparent 0 48%,rgba(255,255,255,.24) 49%,transparent 50%);
+    background-size:88px 88px,132px 132px,104px 104px,100% 100%;
+  }
+  #productos:after {
+    content:"❄";position:absolute;z-index:-1;right:clamp(-28px,2vw,24px);top:18px;
+    color:rgba(65,173,214,.09);font-size:clamp(150px,23vw,300px);line-height:1;
+    transform:rotate(12deg);pointer-events:none;
+  }
+  #productos .wrap {position:relative}
+  #productos .section-head {margin-bottom:26px}
+  #productos .section-head h2 {color:#07345d}
+  #productos .notice {background:rgba(255,255,255,.78);border-color:#cceaf8;box-shadow:0 5px 18px rgba(17,100,143,.05)}
+  #productos .product {background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-color:#d1eaf6}
+  #productos .product:hover {border-color:#8ed7f2;box-shadow:0 24px 52px rgba(7,73,112,.15)}
+  #productos .product-ice {background:linear-gradient(145deg,#f9feff,#c7efff 55%,#91d8f4)}
+  @media(max-width:760px) {
+    #productos {padding-top:44px;padding-bottom:48px}
+    #productos:after {right:-48px;top:42px;font-size:170px}
   }
 </style>
 </head>
