@@ -413,6 +413,31 @@
 @media(max-width:390px){#productCards .rch-product-card{grid-template-columns:92px minmax(0,1fr);gap:10px}.rch-ice-bag{height:150px}.rch-product-visual{min-height:175px}}
 @media(prefers-reduced-motion:reduce){.rch-ice-bag,.rch-bag-body,.rch-bag-cubes{animation:none!important}}
 </style>
+<style id="rch-strategic-ice-decor">
+  .rch-ice-decor-layer{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none;contain:layout paint}
+  .rch-decor-cube{position:absolute;width:clamp(34px,5vw,76px);height:auto;opacity:.34;filter:drop-shadow(0 9px 14px rgba(33,150,202,.16));animation:rchDecorFloat var(--float-time,9s) ease-in-out infinite;animation-delay:var(--float-delay,0s);transform-origin:50% 55%}
+  .rch-decor-cube svg{display:block;width:100%;height:auto;overflow:visible}
+  .rch-decor-cube .rch-facet{animation:rchFacetGlow 5.5s ease-in-out infinite}
+  .rch-decor-cube--large{width:clamp(54px,7vw,104px);opacity:.25}
+  .rch-decor-cube--small{width:clamp(22px,3vw,42px);opacity:.38}
+  #inicio .rch-decor-cube{opacity:.28}
+  #inicio .rch-decor-cube--large{opacity:.22}
+  #productos .rch-decor-cube{opacity:.24}
+  #pedido .rch-decor-cube{opacity:.23;filter:drop-shadow(0 9px 16px rgba(180,235,255,.14))}
+  #venta-mayorista .rch-decor-cube{opacity:.20}
+  @keyframes rchDecorFloat{0%,100%{transform:translate3d(0,0,0) rotate(-7deg)}50%{transform:translate3d(0,-13px,0) rotate(7deg)}}
+  @keyframes rchFacetGlow{0%,100%{opacity:.68}50%{opacity:1}}
+  @media(max-width:760px){
+    .rch-decor-cube{width:clamp(23px,7vw,43px);opacity:.20}
+    .rch-decor-cube--large{width:clamp(34px,10vw,58px);opacity:.16}
+    .rch-decor-cube--small{width:20px;opacity:.22}
+    #inicio .rch-decor-cube:nth-child(n+3),
+    #productos .rch-decor-cube:nth-child(n+3),
+    #pedido .rch-decor-cube:nth-child(n+3),
+    #venta-mayorista .rch-decor-cube:nth-child(n+3){display:none}
+  }
+  @media(prefers-reduced-motion:reduce){.rch-decor-cube,.rch-decor-cube .rch-facet{animation:none!important}}
+</style>
 </head>
 <body>
   <div id="rch-page-progress" aria-hidden="true"></div>
@@ -1067,6 +1092,59 @@ if('IntersectionObserver' in window&&!reduced){const io=new IntersectionObserver
 const card=document.querySelector('.hero-art.logo-hero-card');
 if(card&&window.matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduced){card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(900px) rotateY('+(x*5)+'deg) rotateX('+(-y*4)+'deg) translateY(-3px)';});card.addEventListener('pointerleave',()=>card.style.transform='');}
 const cards=document.getElementById('productCards');if(cards){cards.addEventListener('click',e=>{const btn=e.target.closest('.qty button');if(!btn)return;const count=btn.parentElement.querySelector('[id^=cardQty]');if(count&&!reduced){count.classList.remove('rch-qty-pop');void count.offsetWidth;count.classList.add('rch-qty-pop');}});}const total=document.getElementById('sumTotal');if(total){let old=total.textContent;new MutationObserver(()=>{if(total.textContent!==old){old=total.textContent;const row=total.closest('.summary-line');if(row&&!reduced){row.animate([{backgroundColor:'#dff6ff'},{backgroundColor:'transparent'}],{duration:450});}}}).observe(total,{childList:true,characterData:true,subtree:true});}
+})();
+</script>
+<script id="rch-strategic-ice-decor-engine">
+(() => {
+  const placements={
+    inicio:[
+      {x:'4%',y:'18%',size:'large',delay:'-2s',time:'11s',rot:'-12deg'},
+      {x:'88%',y:'16%',size:'small',delay:'-5s',time:'8s',rot:'12deg'},
+      {x:'91%',y:'76%',size:'',delay:'-1s',time:'10s',rot:'8deg'},
+      {x:'7%',y:'82%',size:'small',delay:'-4s',time:'9s',rot:'-8deg'}
+    ],
+    productos:[
+      {x:'2.5%',y:'13%',size:'large',delay:'-3s',time:'12s',rot:'-10deg'},
+      {x:'94%',y:'20%',size:'small',delay:'-1s',time:'8s',rot:'9deg'},
+      {x:'96%',y:'78%',size:'',delay:'-6s',time:'10s',rot:'-8deg'},
+      {x:'5%',y:'88%',size:'small',delay:'-2s',time:'9s',rot:'11deg'}
+    ],
+    pedido:[
+      {x:'3%',y:'12%',size:'large',delay:'-4s',time:'12s',rot:'-9deg'},
+      {x:'93%',y:'18%',size:'small',delay:'-2s',time:'8s',rot:'12deg'},
+      {x:'94%',y:'83%',size:'',delay:'-5s',time:'11s',rot:'-7deg'},
+      {x:'4%',y:'86%',size:'small',delay:'-1s',time:'9s',rot:'8deg'}
+    ],
+    'venta-mayorista':[
+      {x:'3%',y:'14%',size:'large',delay:'-5s',time:'12s',rot:'-11deg'},
+      {x:'94%',y:'15%',size:'small',delay:'-2s',time:'8s',rot:'10deg'},
+      {x:'95%',y:'82%',size:'',delay:'-6s',time:'10s',rot:'-8deg'},
+      {x:'5%',y:'86%',size:'small',delay:'-3s',time:'9s',rot:'8deg'}
+    ]
+  };
+  const makeCube=()=>{
+    const wrap=document.createElement('span');
+    wrap.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="rchDecorIceA" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".96"/><stop offset=".52" stop-color="#9ce7ff" stop-opacity=".82"/><stop offset="1" stop-color="#38a9df" stop-opacity=".72"/></linearGradient><linearGradient id="rchDecorIceB" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#eaffff"/><stop offset="1" stop-color="#4dbce9"/></linearGradient></defs><path d="M50 7 91 29 89 73 50 94 10 72 9 29Z" fill="url(#rchDecorIceA)" stroke="#fff" stroke-opacity=".9" stroke-width="2"/><path d="M9 29 50 51 91 29 50 7Z" fill="#e9fcff" fill-opacity=".72"/><path d="M9 29 50 51 50 94 10 72Z" fill="#65c9ef" fill-opacity=".75"/><path d="M50 51 91 29 89 73 50 94Z" fill="#218fc8" fill-opacity=".56"/><path class="rch-facet" d="M50 7 50 51 91 29Z" fill="#fff" fill-opacity=".38"/><path d="M20 33 43 45 43 70" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".72"/><path d="M61 61 80 50" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".62"/></svg>';
+    return wrap.firstElementChild;
+  };
+  Object.entries(placements).forEach(([id,items])=>{
+    const section=document.getElementById(id);
+    if(!section||section.querySelector('.rch-ice-decor-layer'))return;
+    const layer=document.createElement('div');
+    layer.className='rch-ice-decor-layer';
+    layer.setAttribute('aria-hidden','true');
+    items.forEach(item=>{
+      const cube=document.createElement('span');
+      cube.className='rch-decor-cube'+(item.size?' rch-decor-cube--'+item.size:'');
+      cube.style.left=item.x;cube.style.top=item.y;
+      cube.style.setProperty('--float-delay',item.delay);
+      cube.style.setProperty('--float-time',item.time);
+      cube.style.transform='rotate('+item.rot+')';
+      cube.appendChild(makeCube());
+      layer.appendChild(cube);
+    });
+    section.appendChild(layer);
+  });
 })();
 </script>
 </body>
