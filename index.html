@@ -6,6 +6,9 @@
   <meta name="theme-color" content="#071b36">
   <meta name="description" content="Río Cuarto Hielo. Hielo en cubos en bolsas para Río Cuarto y zona.">
   <title>Río Cuarto Hielo | Pedidos online</title>
+  <link rel="icon" type="image/png" href="./logo-rio-cuarto-hielo.png">
+  <link rel="shortcut icon" href="./logo-rio-cuarto-hielo.png">
+  <link rel="apple-touch-icon" href="./logo-rio-cuarto-hielo.png">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <style>
     :root{--navy:#071b36;--blue:#0876d9;--cyan:#46c8ed;--ice:#eaf8ff;--ink:#14243a;--muted:#65758b;--line:#dce7ef;--white:#fff;--green:#168653;--red:#c83d48;--shadow:0 16px 40px rgba(7,27,54,.10)}
@@ -113,8 +116,132 @@
     .rch-nav-shard,.rch-nav-sheen { display:none!important; }
   }
 </style>
+<style id="rch-premium-visual-upgrade">
+  :root {
+    --rch-ice-blue:#9de8ff;
+    --rch-glacier:#dff7ff;
+    --rch-deep:#04162e;
+    --rch-glow:rgba(81,203,245,.24);
+  }
+  body {
+    background:
+      radial-gradient(ellipse at 4% 18%,rgba(170,231,255,.22),transparent 28rem),
+      radial-gradient(ellipse at 96% 52%,rgba(153,222,255,.18),transparent 30rem),
+      linear-gradient(180deg,#f5fbff 0%,#fff 42%,#eff8fd 100%);
+    background-attachment:fixed;
+  }
+  .topbar {
+    border-bottom:1px solid rgba(157,232,255,.22);
+    background:linear-gradient(110deg,rgba(3,19,42,.98),rgba(8,49,83,.97) 58%,rgba(5,31,59,.98));
+    box-shadow:0 9px 30px rgba(2,22,45,.18);
+  }
+  .brand-logo-frame {
+    width:76px;height:56px;padding:4px;border-radius:15px;
+    background:linear-gradient(145deg,#fff,#dff7ff);
+    border:1px solid rgba(177,235,255,.9);
+    box-shadow:0 7px 22px rgba(0,0,0,.22),0 0 0 4px rgba(119,218,255,.08);
+    transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease;
+  }
+  .brand-logo-img {object-fit:contain!important}
+  .brand:hover .brand-logo-frame {transform:translateY(-2px) rotate(-1deg);box-shadow:0 12px 28px rgba(70,200,237,.28),0 0 0 5px rgba(119,218,255,.1)}
+  .brand strong {font-size:16px;letter-spacing:.7px;text-shadow:0 2px 14px rgba(0,0,0,.2)}
+  .brand small {color:#a9e5ff;letter-spacing:1.8px}
+  .navbtn {
+    border-color:rgba(160,224,255,.35);
+    background:rgba(255,255,255,.055);
+    backdrop-filter:blur(10px);
+    transition:transform .25s ease,background .25s ease,border-color .25s ease,box-shadow .25s ease;
+  }
+  .navbtn:hover {background:rgba(145,225,255,.16);border-color:#9de8ff;box-shadow:0 5px 18px rgba(75,196,239,.15)}
+  .hero {
+    position:relative;isolation:isolate;overflow:hidden;
+    background:
+      radial-gradient(ellipse at 78% 12%,rgba(105,222,255,.8) 0%,rgba(30,143,199,.42) 23%,transparent 48%),
+      radial-gradient(ellipse at 8% 100%,rgba(25,125,190,.3),transparent 42%),
+      linear-gradient(125deg,#04162e 0%,#073761 48%,#075b91 100%);
+  }
+  .hero:before,.hero:after {content:"";position:absolute;pointer-events:none;z-index:-1}
+  .hero:before {
+    inset:-35%;opacity:.18;
+    background-image:
+      radial-gradient(circle at 20% 30%,#fff 0 1px,transparent 2px),
+      radial-gradient(circle at 70% 60%,#b9edff 0 1.5px,transparent 2.5px),
+      radial-gradient(circle at 40% 80%,#fff 0 1px,transparent 2px);
+    background-size:74px 74px,112px 112px,93px 93px;
+    animation:rchSnowDrift 32s linear infinite;
+  }
+  .hero:after {
+    width:430px;height:430px;right:-170px;top:-220px;border-radius:50%;
+    border:1px solid rgba(204,244,255,.16);
+    box-shadow:0 0 0 34px rgba(204,244,255,.035),0 0 0 70px rgba(204,244,255,.025);
+  }
+  @keyframes rchSnowDrift {from{transform:translate3d(0,-25px,0)}to{transform:translate3d(-45px,55px,0)}}
+  .hero h1 {text-shadow:0 8px 35px rgba(0,13,35,.25)}
+  .hero .eyebrow {display:inline-flex;align-items:center;gap:9px;padding:8px 12px;border:1px solid rgba(174,235,255,.25);border-radius:999px;background:rgba(255,255,255,.07);backdrop-filter:blur(8px)}
+  .hero .eyebrow:before {content:"✧";font-size:17px;color:#b9efff}
+  .hero-art.logo-hero-card {
+    position:relative;overflow:hidden;
+    box-shadow:0 28px 75px rgba(0,12,34,.42),0 0 0 1px rgba(255,255,255,.24),inset 0 1px 0 #fff;
+    transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s ease;
+  }
+  .hero-art.logo-hero-card:hover {transform:translateY(-5px) rotate(.25deg);box-shadow:0 35px 85px rgba(0,12,34,.48),0 0 35px rgba(134,224,255,.2)}
+  .hero-art.logo-hero-card:before {
+    content:"";position:absolute;inset:-60% -30%;pointer-events:none;
+    background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.58) 49%,transparent 58%);
+    transform:translateX(-65%) rotate(8deg);animation:rchLogoGlint 7s ease-in-out infinite;
+  }
+  @keyframes rchLogoGlint {0%,55%{transform:translateX(-65%) rotate(8deg)}85%,100%{transform:translateX(65%) rotate(8deg)}}
+  .section {position:relative}
+  .section:nth-of-type(even) {background:linear-gradient(180deg,rgba(225,246,255,.28),rgba(255,255,255,0))}
+  .section h2 {position:relative;display:inline-block}
+  .section h2:after {content:"";display:block;width:48px;height:3px;margin-top:9px;border-radius:9px;background:linear-gradient(90deg,#28b8e8,#b8edff)}
+  .product {
+    position:relative;overflow:hidden;
+    border:1px solid #dceef7;
+    box-shadow:0 12px 34px rgba(7,45,75,.065);
+    transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s ease,border-color .32s ease;
+  }
+  .product:before {
+    content:"";position:absolute;left:18px;right:18px;top:0;height:2px;
+    background:linear-gradient(90deg,transparent,#8ce2ff,transparent);opacity:0;transition:opacity .3s ease;
+  }
+  .product:hover {transform:translateY(-6px);border-color:#9edcf4;box-shadow:0 22px 48px rgba(7,65,103,.13)}
+  .product:hover:before {opacity:1}
+  .product-ice {transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease}
+  .product:hover .product-ice {transform:translateY(-3px) rotate(-3deg);box-shadow:0 12px 24px rgba(8,118,217,.16),inset 0 1px #fff}
+  .panel {border-color:#e0edf5;box-shadow:0 15px 42px rgba(7,27,54,.065)}
+  .field input:focus,.field select:focus,.field textarea:focus {border-color:#48bfe9;box-shadow:0 0 0 4px rgba(70,200,237,.13)}
+  .btn {position:relative;overflow:hidden;isolation:isolate}
+  .btn:after {
+    content:"";position:absolute;z-index:-1;top:-70%;bottom:-70%;left:-45%;width:28%;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.34),transparent);
+    transform:translateX(-180%) skewX(-18deg);transition:transform .65s ease;
+  }
+  .btn:hover:after {transform:translateX(650%) skewX(-18deg)}
+  .wholesale-panel {box-shadow:0 22px 55px rgba(0,145,205,.18);position:relative;overflow:hidden}
+  .wholesale-panel:after {content:"❄";position:absolute;right:22px;top:12px;font-size:100px;line-height:1;color:rgba(255,255,255,.2);pointer-events:none;transform:rotate(12deg)}
+  .wholesale-panel>* {position:relative;z-index:1}
+  .wholesale-highlight {background:linear-gradient(115deg,#075b91,#078fc8 55%,#25b9e5);box-shadow:0 14px 30px rgba(0,93,145,.2)}
+  .whatsapp-float {box-shadow:0 12px 32px rgba(7,136,75,.32),0 0 0 0 rgba(32,200,120,.22);animation:rchWhatsPulse 3.4s ease-out infinite}
+  @keyframes rchWhatsPulse {0%,72%,100%{box-shadow:0 12px 32px rgba(7,136,75,.32),0 0 0 0 rgba(32,200,120,0)}84%{box-shadow:0 12px 32px rgba(7,136,75,.32),0 0 0 10px rgba(32,200,120,.12)}}
+  .footer {background:radial-gradient(ellipse at 85% 0%,#104c76,#071b36 60%);border-top:1px solid rgba(143,222,255,.16)}
+  #rch-page-progress {position:fixed;top:0;left:0;width:0;height:3px;z-index:2147483647;background:linear-gradient(90deg,#38bde9,#d9f8ff,#5bc8ef);box-shadow:0 0 12px rgba(91,200,239,.75);pointer-events:none}
+  @media(max-width:760px) {
+    .brand-logo-frame {width:60px;height:44px}
+    .brand strong {font-size:12px}
+    .brand small {font-size:7px;letter-spacing:1px}
+    .topbar .wrap {gap:8px}
+    .navbtn {padding:8px 9px}
+    .hero-art.logo-hero-card {box-shadow:0 18px 45px rgba(0,12,34,.32)}
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .hero:before,.hero-art.logo-hero-card:before,.whatsapp-float {animation:none!important}
+    .product,.product-ice,.hero-art.logo-hero-card,.btn:after {transition:none!important}
+  }
+</style>
 </head>
 <body>
+  <div id="rch-page-progress" aria-hidden="true"></div>
   <div id="storeView">
     <header class="topbar"><div class="wrap"><a class="brand" href="#inicio"><span class="brand-logo-frame"><img class="brand-logo-img" src="logo-rio-cuarto-hielo.png" alt="Logo de Río Cuarto Hielo"></span><div><strong>RÍO CUARTO HIELO</strong><small>Hielo en cubos · Río Cuarto</small></div></a><div style="display:flex;gap:8px;align-items:center"><a class="navbtn" href="#venta-mayorista" style="text-decoration:none;background:#e8f7ff;color:#087eae">Venta mayorista</a><button class="navbtn" onclick="rchNavigateTo('pedido')">Hacer pedido</button></div></div></header>
     <section class="hero" id="inicio"><div class="wrap hero-grid"><div><div class="eyebrow">Frescura para cada momento</div><h1>Hielo en cubos,<br>listo para disfrutar.</h1><p>Pedí tus bolsas de hielo de manera rápida y sencilla. Retirá por nuestro kiosco o solicitá envío a domicilio.</p><button class="btn" onclick="rchNavigateTo('productos')">Ver productos</button></div><div class="hero-art logo-hero-card"><img class="hero-brand-logo" src="logo-rio-cuarto-hielo.png" alt="Río Cuarto Hielo: puente de Río Cuarto y cubos de hielo"><div class="hero-pill">HIELO EN CUBOS · RÍO CUARTO</div></div></div></section>
@@ -512,6 +639,27 @@
       cancelScroll();
     },{passive:true});
   });
+})();
+</script>
+<script id="rch-premium-motion">
+(() => {
+  const bar=document.getElementById('rch-page-progress');
+  let queued=false;
+  function updateProgress(){
+    queued=false;
+    if(!bar)return;
+    const max=document.documentElement.scrollHeight-window.innerHeight;
+    const progress=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+    bar.style.width=(progress*100)+'%';
+  }
+  function requestProgress(){
+    if(queued)return;
+    queued=true;
+    requestAnimationFrame(updateProgress);
+  }
+  window.addEventListener('scroll',requestProgress,{passive:true});
+  window.addEventListener('resize',requestProgress,{passive:true});
+  updateProgress();
 })();
 </script>
 </body>
