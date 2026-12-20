@@ -216,39 +216,144 @@
 
 
 <style id="ice-click-effect-styles">
-  #rch-ice-click-layer{position:fixed;inset:0;pointer-events:none;z-index:2147483647;overflow:hidden}
-  #rch-ice-click-layer .rch-ice-cube{position:absolute;display:block;left:0;top:0;width:var(--s);height:var(--s);border-radius:4px 6px 5px 7px;opacity:0;will-change:transform,opacity;background:linear-gradient(145deg,#fff 0%,#e8fbff 30%,#9fe2fa 72%,#56b8e5 100%);border:1px solid rgba(255,255,255,.98);box-shadow:inset -2px -3px 5px rgba(22,111,164,.22),inset 2px 2px 4px rgba(255,255,255,.95),0 3px 8px rgba(0,35,75,.2);animation:rchIceFall var(--t) cubic-bezier(.18,.62,.32,1) forwards}
-  #rch-ice-click-layer .rch-ice-cube:after{content:"";position:absolute;left:17%;top:14%;width:34%;height:25%;border-radius:50%;background:rgba(255,255,255,.95);filter:blur(.6px)}
-  @keyframes rchIceFall{0%{opacity:0;transform:translate3d(var(--x),var(--y),0) rotate(0) scale(.35)}10%{opacity:1}75%{opacity:.95}100%{opacity:0;transform:translate3d(calc(var(--x) + var(--dx)),calc(var(--y) + var(--dy)),0) rotate(var(--r)) scale(1)}}
+  /* Capa global: se dibuja por encima de la web y nunca bloquea los clics. */
+  #rch-ice-click-layer {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 2147483647;
+    contain: layout paint;
+  }
+  #rch-ice-click-layer .rch-ice-cube {
+    position: absolute;
+    display: block;
+    left: 0;
+    top: 0;
+    width: var(--rch-size, 14px);
+    height: var(--rch-size, 14px);
+    border-radius: 4px 6px 5px 7px;
+    opacity: 0;
+    background: linear-gradient(145deg, #ffffff 0%, #eafaff 28%, #a9e8ff 68%, #58bce9 100%);
+    border: 1px solid rgba(255,255,255,.98);
+    box-shadow:
+      inset -2px -3px 5px rgba(22,111,164,.22),
+      inset 2px 2px 4px rgba(255,255,255,.98),
+      0 3px 9px rgba(0,35,75,.25);
+    will-change: transform, opacity;
+  }
+  #rch-ice-click-layer .rch-ice-cube::before {
+    content: "";
+    position: absolute;
+    left: 16%;
+    top: 13%;
+    width: 38%;
+    height: 27%;
+    border-radius: 50%;
+    background: rgba(255,255,255,.95);
+    filter: blur(.5px);
+  }
+  #rch-ice-click-layer .rch-ice-cube::after {
+    content: "";
+    position: absolute;
+    right: 8%;
+    bottom: 8%;
+    width: 30%;
+    height: 30%;
+    border-radius: 2px;
+    background: rgba(70,185,230,.18);
+  }
 </style>
+
 <script id="ice-click-effect">
-(()=>{
-  if(window.__rchIceEffectInstalled)return;
-  window.__rchIceEffectInstalled=true;
-  const layer=document.createElement('div');
-  layer.id='rch-ice-click-layer';layer.setAttribute('aria-hidden','true');
+(() => {
+  if (window.__rchIceEffectInstalled) return;
+  window.__rchIceEffectInstalled = true;
+
+  const layer = document.createElement('div');
+  layer.id = 'rch-ice-click-layer';
+  layer.setAttribute('aria-hidden', 'true');
   document.body.appendChild(layer);
-  const selector='button, a, [role="button"], input[type="button"], input[type="submit"]';
-  document.addEventListener('click',event=>{
-    const control=event.target && event.target.closest ? event.target.closest(selector) : null;
-    if(!control || control.disabled || control.getAttribute('aria-disabled')==='true')return;
-    const rect=control.getBoundingClientRect();
-    const x=Number.isFinite(event.clientX)&&event.clientX!==0?event.clientX:rect.left+rect.width/2;
-    const y=Number.isFinite(event.clientY)&&event.clientY!==0?event.clientY:rect.top+rect.height/2;
-    const count=window.innerWidth<600?9:14;
-    for(let i=0;i<count;i++){
-      const cube=document.createElement('span');cube.className='rch-ice-cube';
-      const size=8+Math.random()*11;
-      cube.style.setProperty('--s',size+'px');
-      cube.style.setProperty('--x',x+'px');cube.style.setProperty('--y',y+'px');
-      cube.style.setProperty('--dx',((Math.random()-.5)*150)+'px');
-      cube.style.setProperty('--dy',(55+Math.random()*125)+'px');
-      cube.style.setProperty('--r',((Math.random()-.5)*620)+'deg');
-      cube.style.setProperty('--t',(750+Math.random()*450)+'ms');
-      layer.appendChild(cube);
-      cube.addEventListener('animationend',()=>cube.remove(),{once:true});
+
+  const clickableSelector = [
+    'button:not(:disabled)',
+    'a[href]',
+    '[role="button"]:not([aria-disabled="true"])',
+    'input[type="button"]:not(:disabled)',
+    'input[type="submit"]:not(:disabled)',
+    'input[type="reset"]:not(:disabled)',
+    'summary'
+  ].join(',');
+
+  function makeIceRain(x, y) {
+    const count = window.innerWidth < 600 ? 12 : 18;
+    const fragment = document.createDocumentFragment();
+    const cubes = [];
+
+    for (let i = 0; i < count; i++) {
+      const cube = document.createElement('span');
+      cube.className = 'rch-ice-cube';
+      cube.style.setProperty('--rch-size', (9 + Math.random() * 12) + 'px');
+      cube.style.left = x + 'px';
+      cube.style.top = y + 'px';
+      fragment.appendChild(cube);
+      cubes.push(cube);
     }
-  },true);
+
+    layer.appendChild(fragment);
+
+    cubes.forEach((cube, index) => {
+      const dx = (Math.random() - 0.5) * (window.innerWidth < 600 ? 125 : 175);
+      const dy = 75 + Math.random() * 155;
+      const rotation = (Math.random() - 0.5) * 760;
+      const duration = 850 + Math.random() * 450;
+      const delay = Math.random() * 95;
+
+      if (typeof cube.animate === 'function') {
+        const animation = cube.animate([
+          { transform: 'translate(-50%, -50%) scale(.25) rotate(0deg)', opacity: 0 },
+          { transform: 'translate(-50%, -50%) scale(.8) rotate(35deg)', opacity: 1, offset: .13 },
+          { transform: 'translate(calc(-50% + ' + (dx * .55) + 'px), calc(-50% + ' + (dy * .55) + 'px)) scale(1) rotate(' + (rotation * .55) + 'deg)', opacity: .95, offset: .68 },
+          { transform: 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px)) scale(.9) rotate(' + rotation + 'deg)', opacity: 0 }
+        ], {
+          duration,
+          delay,
+          easing: 'cubic-bezier(.18,.62,.32,1)',
+          fill: 'forwards'
+        });
+        animation.onfinish = () => cube.remove();
+        animation.oncancel = () => cube.remove();
+      } else {
+        /* Respaldo para navegadores sin Web Animations API. */
+        cube.style.opacity = '1';
+        cube.style.transform = 'translate(-50%, -50%)';
+        window.setTimeout(() => cube.remove(), 1400);
+      }
+    });
+
+    /* Evita que queden nodos si una pestaña se suspende durante la animación. */
+    window.setTimeout(() => {
+      cubes.forEach(cube => cube.remove());
+    }, 1900);
+  }
+
+  document.addEventListener('click', event => {
+    const target = event.target;
+    if (!target || typeof target.closest !== 'function') return;
+    const control = target.closest(clickableSelector);
+    if (!control || control.hasAttribute('disabled')) return;
+    if (control.getAttribute('aria-disabled') === 'true') return;
+
+    const rect = control.getBoundingClientRect();
+    const hasPointer = Number.isFinite(event.clientX) && Number.isFinite(event.clientY) &&
+      (event.clientX !== 0 || event.clientY !== 0);
+    const x = hasPointer ? event.clientX : rect.left + rect.width / 2;
+    const y = hasPointer ? event.clientY : rect.top + rect.height / 2;
+
+    makeIceRain(x, y);
+  }, true);
 })();
 </script>
 
