@@ -366,6 +366,24 @@
 @media(max-width:760px){.rch-hero-eyebrow{font-size:10px!important;letter-spacing:1px!important;padding:9px 12px!important}.rch-hero-copy{font-size:15px!important;margin:16px 0!important}.rch-chat-wall{width:100%;margin-bottom:18px}.rch-chat-messages{min-height:90px}}
 @media(prefers-reduced-motion:reduce){.rch-chat-bubble,.rch-chat-bubble-new.rch-chat-out{animation:none!important}}
 </style>
+<style id="rch-product-polish">
+#productCards .rch-product-card{display:grid;grid-template-columns:125px minmax(0,1fr);gap:18px;overflow:hidden;background:linear-gradient(145deg,#fff,#f0f9ff);border:1px solid #d5eaf5}
+.rch-product-visual{position:relative;min-height:190px;display:grid;place-items:center;overflow:hidden;border-radius:18px;background:radial-gradient(circle at 45% 35%,#fff,#dff6ff 50%,#a8dff5);}
+.rch-product-visual:before,.rch-product-visual:after{content:"";position:absolute;width:135px;height:135px;border:1px solid #ffffffaa;border-radius:50%;animation:rchOrbit 14s linear infinite}
+.rch-product-visual:after{width:175px;height:175px;animation-direction:reverse;animation-duration:20s}
+.rch-product-visual .product-ice{z-index:1;width:100px;height:110px;border-radius:26px;background:linear-gradient(145deg,#fff,#a9e2f7);font-size:56px;box-shadow:0 14px 26px #06608a22;animation:rchBob 5s ease-in-out infinite}
+.rch-product-weight{position:absolute;z-index:2;bottom:10px;left:10px;padding:5px 9px;border-radius:20px;background:#07385f;color:#fff;font-size:10px;font-weight:900;letter-spacing:1px}
+.rch-product-shine{position:absolute;inset:-40%;background:linear-gradient(110deg,transparent 43%,#ffffff99 50%,transparent 57%);animation:rchShine 7s ease-in-out infinite}
+.rch-product-card h3{color:#092d4c}.rch-product-card .price{font-size:28px}.rch-product-card .qty{flex-wrap:wrap}
+@keyframes rchOrbit{to{transform:rotate(360deg)}}@keyframes rchBob{50%{transform:translateY(-7px) rotate(2deg)}}@keyframes rchShine{0%,55%{transform:translateX(-75%)}85%,100%{transform:translateX(75%)}}
+.rch-reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}.rch-reveal.rch-visible{opacity:1;transform:none}
+.modal-back{animation:rchFade .25s ease both;backdrop-filter:blur(5px)}.modal{animation:rchRise .4s cubic-bezier(.16,1,.3,1) both;box-shadow:0 30px 90px #0005}
+@keyframes rchFade{from{opacity:0}to{opacity:1}}@keyframes rchRise{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+.brand{perspective:500px}.brand .brand-logo-frame,.brand .logo{transition:transform .35s ease,filter .35s ease}.brand:hover .brand-logo-frame,.brand:hover .logo{transform:translateY(-2px) rotateY(-10deg) rotateZ(-2deg);filter:drop-shadow(0 7px 13px #4bcdf555)}
+.hero-art.logo-hero-card .hero-brand-logo{transition:transform .45s ease,filter .45s ease}.hero-art.logo-hero-card:hover .hero-brand-logo{transform:scale(1.045);filter:drop-shadow(0 14px 20px #147daf38)}
+@media(max-width:760px){#productCards .rch-product-card{grid-template-columns:90px minmax(0,1fr);gap:12px;padding:13px}.rch-product-visual{min-height:180px}.rch-product-visual .product-ice{width:70px;height:78px;font-size:40px}.rch-product-visual:before{width:100px;height:100px}.rch-product-visual:after{width:135px;height:135px}.rch-product-card .price{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.rch-product-visual:before,.rch-product-visual:after,.rch-product-visual .product-ice,.rch-product-shine,.rch-reveal,.modal-back,.modal{animation:none!important;transition:none!important}.rch-reveal{opacity:1;transform:none}}
+</style>
 </head>
 <body>
   <div id="rch-page-progress" aria-hidden="true"></div>
@@ -413,7 +431,7 @@
     try{const d=await api('publicData');STORE.products=d.products;STORE.transfer=d.transfer;STORE.deliveryFee=d.deliveryFee;renderProducts();updateSummary();updatePaymentInfo()}
     catch(e){el('productCards').innerHTML='<div class="notice">No se pudo conectar con el sistema. Revisá la configuración de Apps Script.</div>';console.error(e)}
   }
-  function renderProducts(){el('productCards').innerHTML=STORE.products.map(p=>`<article class="product"><div class="product-ice">🧊</div><div style="flex:1"><h3>${escapeHtml(p.name)}</h3><div class="weight">Hielo en cubos · ${p.weight} kg</div><div class="price">${money(p.price)} <small style="font-size:12px;font-weight:650;color:#65758b">/ bolsa</small></div>${Number(p.weight)===3?'<div class="promo-chip">5 o más: TODAS a $2.850 c/u</div>':Number(p.weight)===5?'<div class="promo-chip">5 o más: TODAS a $4.750 c/u</div>':''}<div class="weight">Disponibles: ${p.stock}</div><div class="qty"><button type="button" onclick="changeQty(${p.weight},-1)" aria-label="Restar">−</button><span id="cardQty${p.weight}">0</span><button type="button" onclick="changeQty(${p.weight},1)" aria-label="Sumar">+</button><span class="add-btn-wrap"><button class="btn" type="button" onclick="changeQty(${p.weight},1);document.getElementById('pedido').scrollIntoView({behavior:'smooth'})">Agregar</button></span></div></div></article>`).join('')}
+  function renderProducts(){el('productCards').innerHTML=STORE.products.map(p=>`<article class="product rch-product-card"><div class="rch-product-visual"><div class="product-ice" aria-hidden="true">🧊</div><span class="rch-product-weight">${p.weight} KG</span><span class="rch-product-shine"></span></div><div style="flex:1"><h3>${escapeHtml(p.name)}</h3><div class="weight">Hielo en cubos · ${p.weight} kg</div><div class="price">${money(p.price)} <small style="font-size:12px;font-weight:650;color:#65758b">/ bolsa</small></div>${Number(p.weight)===3?'<div class="promo-chip">5 o más: TODAS a $2.850 c/u</div>':Number(p.weight)===5?'<div class="promo-chip">5 o más: TODAS a $4.750 c/u</div>':''}<div class="weight">Disponibles: ${p.stock}</div><div class="qty"><button type="button" onclick="changeQty(${p.weight},-1)" aria-label="Restar">−</button><span id="cardQty${p.weight}">0</span><button type="button" onclick="changeQty(${p.weight},1)" aria-label="Sumar">+</button><span class="add-btn-wrap"><button class="btn" type="button" onclick="changeQty(${p.weight},1);document.getElementById('pedido').scrollIntoView({behavior:'smooth'})">Agregar</button></span></div></div></article>`).join('')}
   function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
   function changeQty(w,delta){const input=el(w===3?'qty3':'qty5');input.value=Math.max(0,Math.min(100,Math.floor(Number(input.value)||0)+delta));updateSummary()}
   function updateSummary(){const q3=Math.max(0,Number(el('qty3').value)||0),q5=Math.max(0,Number(el('qty5').value)||0),delivery=selected('delivery')==='yes';const total=price3Total(q3)+price5Total(q5);el('sum3label').textContent=`${q3} × Bolsa 3 kg`;el('sum5label').textContent=`${q5} × Bolsa 5 kg`;el('sum3').textContent=money(price3Total(q3));el('sum5').textContent=money(price5Total(q5));if(el('discountInfo')){const promos=[];if(q3>=5)promos.push('3 kg a $2.850 c/u');if(q5>=5)promos.push('5 kg a $4.750 c/u');el('discountInfo').textContent=promos.length?'Precio especial aplicado: '+promos.join(' y ')+'.':'Los precios promocionales se aplican al comprar 5 o más bolsas de una misma presentación.';}el('sumDelivery').textContent=delivery?'A coordinar':'Retiro';el('sumTotal').textContent=money(total);if(el('cardQty3'))el('cardQty3').textContent=q3;if(el('cardQty5'))el('cardQty5').textContent=q5;el('addressField').classList.toggle('hidden',!delivery);el('address').required=delivery;if(!delivery)el('address').value='';}
@@ -993,6 +1011,17 @@
    bubble.style.animation='';
   },320);
  },2800);
+})();
+</script>
+<script id="rch-premium-interaction-engine">
+(() => {
+const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const targets=Array.from(document.querySelectorAll('#productos .section-head,#productCards .product,#pedido .section-head,#pedido .order-layout,#venta-mayorista .wholesale-panel'));
+targets.forEach(n=>n.classList.add('rch-reveal'));
+if('IntersectionObserver' in window&&!reduced){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('rch-visible');io.unobserve(e.target);}}),{threshold:.12});targets.forEach(n=>io.observe(n));}else targets.forEach(n=>n.classList.add('rch-visible'));
+const card=document.querySelector('.hero-art.logo-hero-card');
+if(card&&window.matchMedia('(hover:hover) and (pointer:fine)').matches&&!reduced){card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(900px) rotateY('+(x*5)+'deg) rotateX('+(-y*4)+'deg) translateY(-3px)';});card.addEventListener('pointerleave',()=>card.style.transform='');}
+const total=document.getElementById('sumTotal');if(total){let old=total.textContent;new MutationObserver(()=>{if(total.textContent!==old){old=total.textContent;const row=total.closest('.summary-line');if(row&&!reduced){row.animate([{backgroundColor:'#dff6ff'},{backgroundColor:'transparent'}],{duration:450});}}}).observe(total,{childList:true,characterData:true,subtree:true});}
 })();
 </script>
 </body>
