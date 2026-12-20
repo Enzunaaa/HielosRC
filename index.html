@@ -83,6 +83,24 @@
     }
     @media(max-width:420px){.brand small{letter-spacing:.65px}.brand-logo-frame{width:56px;height:42px}.brand strong{font-size:11px}.navbtn{padding:8px 9px;font-size:11px}.topbar .wrap>div{gap:5px!important}}
   </style>
+
+<style id="rch-smooth-navigation-styles">
+  html { scroll-behavior: smooth; }
+  :root { scroll-padding-top: 82px; }
+  @media (max-width: 760px) { :root { scroll-padding-top: 70px; } }
+  /* Entrada sutil al llegar a una sección, sin ocultar contenido. */
+  .rch-arrival {
+    animation: rchSectionArrival .72s cubic-bezier(.22,.72,.24,1) both;
+  }
+  @keyframes rchSectionArrival {
+    from { opacity: .72; transform: translateY(13px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .rch-arrival { animation: none !important; }
+  }
+</style>
 </head>
 <body>
   <div id="storeView">
@@ -357,5 +375,51 @@
 })();
 </script>
 
+
+<script id="rch-smooth-navigation">
+(() => {
+  if (window.__rchSmoothNavigationInstalled) return;
+  window.__rchSmoothNavigationInstalled = true;
+
+  const header = document.querySelector('.topbar');
+  const reducedMotion = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function scrollToTarget(target) {
+    if (!target) return;
+    const headerHeight = header ? header.getBoundingClientRect().height : 0;
+    const top = window.scrollY + target.getBoundingClientRect().top - headerHeight - 14;
+    window.scrollTo({
+      top: Math.max(0, top),
+      behavior: reducedMotion ? 'auto' : 'smooth'
+    });
+
+    if (!reducedMotion) {
+      target.classList.remove('rch-arrival');
+      void target.offsetWidth;
+      target.classList.add('rch-arrival');
+      window.setTimeout(() => target.classList.remove('rch-arrival'), 850);
+    }
+  }
+
+  document.addEventListener('click', event => {
+    const link = event.target && event.target.closest
+      ? event.target.closest('a[href^="#"]')
+      : null;
+    if (!link) return;
+
+    const href = link.getAttribute('href');
+    if (!href || href === '#') return;
+    let target;
+    try { target = document.querySelector(href); } catch (_) { return; }
+    if (!target) return;
+
+    event.preventDefault();
+    scrollToTarget(target);
+    if (history.pushState) history.pushState(null, '', href);
+    else location.hash = href;
+  }, false);
+})();
+</script>
 </body>
 </html>
