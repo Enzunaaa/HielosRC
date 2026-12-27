@@ -677,16 +677,25 @@ img,svg,video,canvas{max-width:100%}
 <path d="M47 69 Q55 82 51 145" fill="none" stroke="#fff" stroke-width="4" opacity=".72" stroke-linecap="round"/><path d="M123 68 Q132 93 126 151" fill="none" stroke="#fff" stroke-width="2" opacity=".5" stroke-linecap="round"/><path d="M43 42 Q90 51 137 42" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><g fill="#fff" opacity=".9"><circle cx="53" cy="91" r="2.4"/><circle cx="119" cy="137" r="2"/><circle cx="61" cy="158" r="1.7"/></g></svg><span class="rch-product-weight">${p.weight} KG</span><span class="rch-product-shine"></span></div><div style="flex:1"><h3>${escapeHtml(p.name)}</h3><div class="weight">Hielo en cubos · 2 kg</div><div class="price">${money(p.price)} <small style="font-size:12px;font-weight:650;color:#65758b">/ bolsa</small></div>${Number(p.weight)===2?'<div class="promo-chip">6 a 10: $2.200 c/u · Más de 10: $800 c/u</div>':''}<div class="weight">Disponibles: ${p.stock}</div><div class="qty"><button type="button" onclick="changeQty(2,-1)" aria-label="Restar">−</button><span id="cardQty2">0</span><button type="button" onclick="changeQty(2,1)" aria-label="Sumar">+</button><span class="add-btn-wrap"><button class="btn" type="button" onclick="changeQty(${p.weight},1);document.getElementById('pedido').scrollIntoView({behavior:'smooth'})">Agregar</button></span></div></div></article>`).join('')}
   function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
   function changeQty(w,delta){const input=el('qty2');input.value=Math.max(0,Math.min(100,Math.floor(Number(input.value)||0)+delta));updateSummary()}
-  function updateSummary(){const q3=Math.max(0,Number(el('qty3').value)||0),q5=Math.max(0,Number(el('qty5').value)||0);const total=price3Total(q3)+price5Total(q5);el('sum3label').textContent=`${q3} × Bolsa 3 kg`;el('sum5label').textContent=`${q5} × Bolsa 5 kg`;el('sum3').textContent=money(price3Total(q3));el('sum5').textContent=money(price5Total(q5));if(el('discountInfo')){const promos=[];if(q3>=5)promos.push('3 kg a $2.850 c/u');if(q5>=5)promos.push('5 kg a $4.750 c/u');el('discountInfo').textContent=promos.length?'Precio especial aplicado: '+promos.join(' y ')+'.':'Los precios promocionales se aplican al comprar 5 o más bolsas de una misma presentación.';}el('sumTotal').textContent=money(total);if(el('cardQty3'))el('cardQty3').textContent=q3;if(el('cardQty5'))el('cardQty5').textContent=q5;}
+  function updateSummary(){
+    const q2=Math.max(0,Number(el('qty2').value)||0),total=price2Total(q2);
+    el('sum2label').textContent=`${q2} × Bolsa 2 kg`;
+    el('sum2').textContent=money(total);
+    if(el('discountInfo'))el('discountInfo').textContent=q2>10?'Precio mayorista aplicado: $800 por bolsa.':q2>5?'Precio por cantidad aplicado: $2.200 por bolsa.':'Precio regular: $2.700 por bolsa. Desde 6 bolsas baja a $2.200 c/u y desde 11 bolsas a $800 c/u.';
+    el('sumTotal').textContent=money(total);
+    if(el('cardQty2'))el('cardQty2').textContent=q2;
+  }
   function updatePaymentInfo(){const box=el('paymentInfo');if(box)box.textContent='La forma de pago se confirma por WhatsApp al coordinar tu compra.'}
   function buildOrderPayload(){
-    const raw3=el('qty3').value.trim(),raw5=el('qty5').value.trim();
-    if(!/^\\d+$/.test(raw3)||!/^\\d+$/.test(raw5)){toast('Ingresá cantidades enteras, sin decimales.');return null}
-    const q3=parseInt(raw3,10),q5=parseInt(raw5,10);
-    if(q3<0||q5<0||q3>100||q5>100||q3+q5<1){toast('Seleccioná al menos una bolsa y no superes 100 por presentación.');return null}
-    if(q3>Number(productByWeight(3).stock)||q5>Number(productByWeight(5).stock)){toast('La cantidad supera el stock disponible. Revisá las unidades disponibles.');return null}
-    const payload={name:el('customerName').value.trim(),phone:el('customerPhone').value.trim(),qty3:q3,qty5:q5,payment:selected('payment')};
-    if(!payload.name){toast('Ingresá tu nombre.');return null}if(!payload.phone||!/[0-9]{8,}/.test(payload.phone.replace(/\\D/g,''))){toast('Ingresá un teléfono de contacto válido.');el('customerPhone').focus();return null}return payload;
+    const raw2=el('qty2').value.trim();
+    if(!/^\\d+$/.test(raw2)){toast('Ingresá una cantidad entera de bolsas.');return null}
+    const q2=parseInt(raw2,10);
+    if(q2<1||q2>100){toast('Seleccioná entre 1 y 100 bolsas de 2 kg.');return null}
+    if(q2>Number(productByWeight(2).stock)){toast('La cantidad supera el stock disponible. Revisá las unidades disponibles.');return null}
+    const payload={name:el('customerName').value.trim(),phone:el('customerPhone').value.trim(),qty2:q2,payment:selected('payment')};
+    if(!payload.name){toast('Ingresá tu nombre.');return null}
+    if(!payload.phone||!/[0-9]{8,}/.test(payload.phone.replace(/\\D/g,''))){toast('Ingresá un teléfono de contacto válido.');el('customerPhone').focus();return null}
+    return payload;
   }
   function submitOrder(ev){ev.preventDefault();const payload=buildOrderPayload();if(!payload)return;const total=price3Total(payload.qty3)+price5Total(payload.qty5);
     el('modalRoot').innerHTML=`<div class="modal-back"><div class="modal"><h2>Revisá tu compra</h2><p><strong>Cliente:</strong> ${escapeHtml(payload.name)}</p><p><strong>Teléfono:</strong> ${escapeHtml(payload.phone)}</p><div class="summary-line"><span>${payload.qty3} × Bolsa de 3 kg ${payload.qty3>=5?'(todas a $2.850 c/u)':''}</span><strong>${money(price3Total(payload.qty3))}</strong></div><div class="summary-line"><span>${payload.qty5} × Bolsa de 5 kg ${payload.qty5>=5?'(todas a $4.750 c/u)':''}</span><strong>${money(price5Total(payload.qty5))}</strong></div><div class="summary-line"><span>Forma de pago preferida</span><strong>${escapeHtml(payload.payment)}</strong></div><div class="summary-line total"><span>Total</span><strong>${money(total)}</strong></div><p class="muted" style="font-size:13px">Al confirmar, registraremos tu compra y podrás enviar el detalle por WhatsApp para coordinar los próximos pasos.</p><div class="actions" style="justify-content:flex-end;margin-top:18px"><button class="btn secondary" type="button" onclick="closeModal()">Volver y corregir</button><button class="btn" type="button" id="confirmFinalOrder" onclick="confirmOrder()">Registrar compra</button></div></div></div>`;
