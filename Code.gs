@@ -325,12 +325,12 @@ function migrateTo2kgProduct(){
   const sh=getSheet_(APP.SHEETS.PRODUCTS),values=sh.getDataRange().getValues();
   let row=0;
   for(let i=1;i<values.length;i++)if(Number(values[i][0])===2){row=i+1;break;}
-  if(row){sh.getRange(row,2,1,2).setValues([['Bolsa de hielo 2 kg',2700]]);}
-  else sh.appendRow([2,'Bolsa de hielo 2 kg',2700,0]);
+  if(row){sh.getRange(row,2,1,2).setValues([['Bolsa de hielo 2 kg',2700]]);if(Number(sh.getRange(row,4).getValue())===0)sh.getRange(row,4).setValue(20);}
+  else sh.appendRow([2,'Bolsa de hielo 2 kg',2700,20]);
   const orders=getSheet_(APP.SHEETS.ORDERS),headers=orders.getRange(1,1,1,Math.max(1,orders.getLastColumn())).getValues()[0].map(String);
   if(headers.indexOf('Qty2')<0)orders.getRange(1,orders.getLastColumn()+1).setValue('Qty2');
   if(config_('COST_2')==='')setConfig_('COST_2','0');
   SpreadsheetApp.flush();
-  return 'Catálogo de 2 kg listo. Stock inicial 0; cargar producción real en el panel administrativo.';
+  return 'Catálogo de 2 kg listo. Stock inicial configurado en 20 bolsas de 2 kg; actualizarlo según las existencias reales.';
 }
 function exportData_(kind){if(kind==='orders')return rowsAsObjects_(APP.SHEETS.ORDERS).map(o=>({ID:o.ID,Fecha:formatDate_(o.Fecha),Cliente:o.Nombre,Telefono:o.Teléfono||'',Bolsas2kg:o.Qty2||0,Bolsas3kg:o.Qty3||0,Bolsas5kg:o.Qty5||0,Pago:o.Pago,EstadoPago:o.EstadoPago,Estado:o.Estado,Subtotal:o.Subtotal,Total:o.Total}));if(kind==='customers')return rowsAsObjects_(APP.SHEETS.CUSTOMERS).map(o=>({Nombre:o.Nombre,Pedidos:o.Pedidos,TotalComprado:o.TotalComprado,UltimaCompra:formatDate_(o['ÚltimaCompra'])}));throw new Error('Tipo de exportación no válido.');}
