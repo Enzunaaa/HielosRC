@@ -174,7 +174,7 @@ function setup() {
   const cfg = readConfig_();
   Object.keys(APP.DEFAULTS).filter(k=>k!=='ADMIN_PASSWORD').forEach(k=>{if(cfg[k]===undefined || cfg[k]==='') setConfig_(k,APP.DEFAULTS[k]);});
   if (getSheet_(APP.SHEETS.PRODUCTS).getLastRow() < 2) {
-    getSheet_(APP.SHEETS.PRODUCTS).getRange(2,1,2,4).setValues([[3,'Bolsa de hielo 3 kg',3200,20],[5,'Bolsa de hielo 5 kg',5000,20]]);
+    getSheet_(APP.SHEETS.PRODUCTS).getRange(2,1,1,4).setValues([[2,'Bolsa de hielo 2 kg',2700,0]]);
   }
   [APP.SHEETS.CONFIG,APP.SHEETS.PRODUCTS,APP.SHEETS.ORDERS,APP.SHEETS.CUSTOMERS,APP.SHEETS.EXPENSES,APP.SHEETS.MOVEMENTS].forEach(n=>{
     const sh=getSheet_(n); sh.setFrozenRows(1); sh.getRange(1,1,1,sh.getLastColumn()).setFontWeight('bold').setBackground('#dff3ff');
