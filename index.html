@@ -1474,9 +1474,9 @@ const cards=document.getElementById('productCards');if(cards){cards.addEventList
  // little floating heat specks
  ctx.restore?.();
  }
- function updateHud(){scoreEl.textContent=score;bestEl.textContent=best;heatEl.textContent=Math.round(heat)+'°';fillEl.style.width=Math.min(100,iceCount/30*100)+'%';bagEl.textContent=iceCount+' cubitos guardados'}
+ function updateHud(){scoreEl.textContent=iceCount;bestEl.textContent=best;heatEl.textContent=Math.round(heat)+'°';fillEl.style.width=Math.min(100,iceCount/30*100)+'%';bagEl.textContent=iceCount+' cubitos guardados'}
  function start(){if(state==='running')return;score=0;iceCount=0;heat=28;speed=260;spawn=.9;iceSpawn=.35;distance=0;items=[];particles=[];jumpY=0;jumpV=0;ducking=false;state='running';overlay.classList.add('is-hidden');updateHud();sound(620,.12);last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop)}
- function end(){state='over';cancelAnimationFrame(raf);if(score>best){best=score;try{localStorage.setItem('rchIceRescueBest',String(best))}catch(e){}toast('¡Nuevo récord personal!')}sound(145,.35,'sawtooth',.07);vibrate([90,50,150]);$('rchGameOverlayTitle').textContent='¡El calor te alcanzó!';$('rchGameOverlayText').textContent='Salvaste '+iceCount+' cubitos y conseguiste '+score+' puntos. Tu récord es '+best+'. ¿Intentamos otra vez?';startBtn.textContent='Volver a jugar';overlay.classList.remove('is-hidden');updateHud()}
+ function end(){state='over';cancelAnimationFrame(raf);if(iceCount>best){best=iceCount;try{localStorage.setItem('rchIceRescueBest',String(best))}catch(e){}toast('¡Nuevo récord personal!')}sound(145,.35,'sawtooth',.07);vibrate([90,50,150]);$('rchGameOverlayTitle').textContent='¡El calor te alcanzó!';$('rchGameOverlayText').textContent='Salvaste '+iceCount+' cubitos y conseguiste '+score+' puntos. Tu récord es '+best+'. ¿Intentamos otra vez?';startBtn.textContent='Volver a jugar';overlay.classList.remove('is-hidden');updateHud()}
  function burst(x,y){for(let i=0;i<7;i++)particles.push({x,y,vx:(Math.random()-.5)*130,vy:-Math.random()*110-20,life:1,r:3+Math.random()*4})}
  function actJump(){if(state!=='running')return;if(jumpY<=0&&!ducking){jumpV=520;sound(390,.07);vibrate(12)}}
  function setDuck(v){if(state==='running')ducking=v}
@@ -1491,11 +1491,11 @@ const cards=document.getElementById('productCards');if(cards){cards.addEventList
  if(hit){if(o.kind==='ice'){iceCount++;score+=10;burst(o.x,o.y);sound(760,.055,'sine',.025);if(iceCount%5===0){toast('¡Bolsa con '+iceCount+' cubitos!');vibrate(22)}}else{end();return false}return false}return true});
  particles.forEach(p=>{p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=260*dt;p.life-=dt*1.8});particles=particles.filter(p=>p.life>0);
  clouds.forEach(c=>{c.x-=speed*.12*dt;if(c.x<-70)c.x=W+60});
- score+=Math.floor(speed*dt*.035);updateHud();draw();if(state==='running')raf=requestAnimationFrame(loop)}
+ updateHud();draw();if(state==='running')raf=requestAnimationFrame(loop)}
  function key(e){if(['ArrowUp','ArrowDown',' ','Spacebar'].includes(e.key)){if(state==='running')e.preventDefault();if(e.key==='ArrowUp'||e.key===' '||e.key==='Spacebar')actJump();if(e.key==='ArrowDown')setDuck(true)}}
  function keyup(e){if(e.key==='ArrowDown')setDuck(false)}
  function bindHold(btn,down,up){btn.addEventListener('pointerdown',e=>{e.preventDefault();btn.setPointerCapture?.(e.pointerId);down()});['pointerup','pointercancel','lostpointercapture'].forEach(n=>btn.addEventListener(n,e=>{e.preventDefault();up()}))}
- startBtn.addEventListener('click',start);jumpBtn.addEventListener('click',actJump);bindHold(duckBtn,()=>setDuck(true),()=>setDuck(false));
+ startBtn.addEventListener('click',()=>start());jumpBtn.addEventListener('click',actJump);bindHold(duckBtn,()=>setDuck(true),()=>setDuck(false));
  window.addEventListener('keydown',key,{passive:false});window.addEventListener('keyup',keyup);
  stage.addEventListener('pointerdown',e=>{if(e.target===canvas&&state==='running')actJump()});
  soundBtn.addEventListener('click',()=>{audioOn=!audioOn;soundBtn.textContent='Sonido: '+(audioOn?'activado':'desactivado');soundBtn.setAttribute('aria-pressed',String(audioOn));if(audioOn)sound(600,.08)});
