@@ -206,7 +206,7 @@ function createOrder_(o){
   const product=products_().find(p=>p.weight===2);
   if(!product)throw new Error('La bolsa de 2 kg todavía no está configurada en el inventario.');
   if(q2>product.stock)throw new Error('Stock insuficiente de bolsas de 2 kg. Disponibles: '+product.stock);
-  const unitPrice=q2>10?800:q2>5?2200:2700;
+  const unitPrice=2700;
   const subtotal=q2*unitPrice,total=subtotal;
   const id='RCH-'+Utilities.formatDate(new Date(),Session.getScriptTimeZone(),'yyMMdd-HHmmss')+'-'+Math.floor(100+Math.random()*900);
   const now=new Date(),sh=getSheet_(APP.SHEETS.ORDERS);
